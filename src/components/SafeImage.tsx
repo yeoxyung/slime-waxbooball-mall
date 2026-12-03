@@ -89,7 +89,7 @@ export function SafeImage({
         className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br ${fallbackGradient} p-4 text-center text-[#553F30] ${className}`}
       >
         <PastelSlimeMark />
-        <span className="font-display text-sm sm:text-base leading-snug break-keep">
+        <span className="text-sm sm:text-base font-bold leading-snug tracking-[-0.015em] break-keep">
           {fallbackTitle || alt}
         </span>
       </div>

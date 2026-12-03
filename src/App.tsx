@@ -4021,7 +4021,7 @@ export default function App() {
 
             <a
               href="#hero"
-              className="font-display text-lg sm:text-2xl tracking-tight text-[#765B48] whitespace-nowrap truncate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#765B48] rounded-md"
+              className="font-display text-xl sm:text-2xl text-[#765B48] whitespace-nowrap truncate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#765B48] rounded-md"
             >
               말랑상점
             </a>
@@ -4539,7 +4539,7 @@ export default function App() {
               <div className="min-w-0 md:col-span-7">
                 <div className="w-full max-w-full rounded-[24px] border border-[#765B48]/15 bg-[#F6C6AD]/25 p-5 md:p-6 lg:p-8">
                   <div>
-                    <h3 className="font-display text-xl text-[#553F30]">
+                    <h3 className="font-sans text-[20px] sm:text-[22px] font-bold leading-[1.35] tracking-[-0.02em] text-[#553F30] break-keep">
                       지금 내 기분에 맞는 촉감 찾기
                     </h3>
                   </div>
@@ -4567,7 +4567,7 @@ export default function App() {
                   </div>
 
                   <div className="mt-6 rounded-[18px] bg-[#FFF9EB] p-5 md:p-6 border border-[#765B48]/12">
-                    <h4 className="font-display text-lg text-[#553F30] break-keep">
+                    <h4 className="font-sans text-[17px] sm:text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[#553F30] break-keep">
                       {activeMood.headline}
                     </h4>
                     <p className="mt-2.5 whitespace-pre-line text-[16px] leading-[1.7] text-[#765B48] break-keep">
@@ -4980,7 +4980,7 @@ export default function App() {
                     <span className="rounded-[10px] bg-[#F3D1DC] px-2.5 py-0.5 text-[11px] font-bold text-[#553F30]">
                       NEW
                     </span>
-                    <h3 className="font-display text-lg text-[#553F30]">
+                    <h3 className="text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                       방금 등록된 고객 후기 ({dbReviews.length}건)
                     </h3>
                   </div>
@@ -5250,7 +5250,7 @@ export default function App() {
                     <span className="text-xs font-semibold text-[#7E624D]">
                       계절·온도별 1분 되살리기
                     </span>
-                    <h3 className="mt-0.5 font-display text-xl text-[#553F30]">
+                    <h3 className="mt-0.5 text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                       슬라임 응급처치 가이드
                     </h3>
                   </div>
@@ -5299,7 +5299,7 @@ export default function App() {
                     </p>
                     <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 01</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 01</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           찬물로 손 세척
                         </div>
@@ -5308,7 +5308,7 @@ export default function App() {
                         </p>
                       </li>
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 02</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 02</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           액티베이터 1~2방울
                         </div>
@@ -5317,7 +5317,7 @@ export default function App() {
                         </p>
                       </li>
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 03</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 03</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           서늘한 곳 10분 휴식
                         </div>
@@ -5353,7 +5353,7 @@ export default function App() {
                     </p>
                     <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 01</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 01</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           실온 30분~1시간 해동
                         </div>
@@ -5362,7 +5362,7 @@ export default function App() {
                         </p>
                       </li>
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 02</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 02</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           따뜻한 손으로 반죽
                         </div>
@@ -5371,7 +5371,7 @@ export default function App() {
                         </p>
                       </li>
                       <li className="rounded-[16px] border border-[#765B48]/12 bg-white/85 p-3.5">
-                        <span className="font-display text-xs text-[#7E624D]">STEP 03</span>
+                        <span className="text-xs font-bold tracking-[0.04em] text-[#7E624D]">STEP 03</span>
                         <div className="mt-1 text-sm font-semibold text-[#553F30]">
                           글리세린 1~2방울
                         </div>
@@ -5410,7 +5410,7 @@ export default function App() {
                       <span className="text-[11px] font-semibold text-[#7E624D]">
                         부모님도 안심하는 안전 기준
                       </span>
-                      <h3 className="mt-0.5 font-display text-xl text-[#553F30]">
+                      <h3 className="mt-0.5 text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                         KC 안전 기준 · 권장 연령 안내
                       </h3>
                     </div>
@@ -5466,93 +5466,99 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 min-[601px]:grid-cols-2 md:gap-8 min-[1025px]:grid-cols-4">
-              <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-6">
-                <h3 className="font-display text-lg text-[#553F30]">상품 정보 안내</h3>
-                <ul className="mt-3 space-y-2 text-sm leading-[1.6] text-[#765B48]">
-                  <li>품명: 수제 슬라임 4종 · 왁뿌볼 3종 / 세트</li>
-                  <li>규격: 슬라임 150ml · 왁뿌볼 약 6.5cm</li>
-                  <li>재질: PVA, 화장품용 향료, 정제 왁스 &amp; 실리콘</li>
-                  <li>제조국: 대한민국 (말랑상점)</li>
-                </ul>
-              </div>
+            <div className="grid grid-cols-1 gap-5 min-[1025px]:grid-cols-4 min-[1025px]:items-stretch">
+              <div className="flex flex-col gap-5 min-[1025px]:col-span-3">
+                <div className="grid grid-cols-1 gap-5 min-[601px]:grid-cols-3">
+                  <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-5">
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">상품 정보 안내</h3>
+                    <ul className="mt-2.5 space-y-1.5 text-sm leading-[1.55] text-[#765B48] break-keep">
+                      <li>품명: 수제 슬라임 4종 · 왁뿌볼 3종 / 세트</li>
+                      <li>규격: 슬라임 150ml · 왁뿌볼 약 6.5cm</li>
+                      <li>재질: PVA, 화장품용 향료, 정제 왁스 &amp; 실리콘</li>
+                      <li>제조국: 대한민국 (말랑상점)</li>
+                    </ul>
+                  </div>
 
-              <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-6">
-                <h3 className="font-display text-lg text-[#553F30]">배송 및 교환 안내</h3>
-                <ul className="mt-3 space-y-2 text-sm leading-[1.6] text-[#765B48]">
-                  <li>배송비: 3,000원 (30,000원 이상 무료)</li>
-                  <li>배송 기간: 주문 후 2~3일 소요 (주말·공휴일 제외)</li>
-                  <li>교환/반품: 수령 후 7일 이내 (미개봉 상태)</li>
-                  <li>파손 및 오배송 시 100% 무상 재발송</li>
-                </ul>
-              </div>
+                  <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-5">
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">배송 및 교환 안내</h3>
+                    <ul className="mt-2.5 space-y-1.5 text-sm leading-[1.55] text-[#765B48] break-keep">
+                      <li>배송비: 3,000원 (30,000원 이상 무료)</li>
+                      <li>배송 기간: 주문 후 2~3일 소요 (주말·공휴일 제외)</li>
+                      <li>교환/반품: 수령 후 7일 이내 (미개봉 상태)</li>
+                      <li>파손 및 오배송 시 100% 무상 재발송</li>
+                    </ul>
+                  </div>
 
-              <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-6">
-                <h3 className="font-display text-lg text-[#553F30]">사용 시 주의 사항</h3>
-                <ul className="mt-3 space-y-2 text-sm leading-[1.6] text-[#765B48]">
-                  <li>권장 사용 연령: 만 8세 이상</li>
-                  <li>절대 먹거나 입에 넣지 마세요.</li>
-                  <li>사용 전·후 흐르는 물에 손을 씻어 주세요.</li>
-                  <li>직사광선을 피해 서늘한 곳에 밀봉 보관하세요.</li>
-                </ul>
-              </div>
-
-              <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg text-[#553F30]">고객센터 정보</h3>
-                  <span className="rounded-[8px] border border-[#765B48]/18 bg-white/80 px-2 py-0.5 text-[11px] font-medium text-[#7E624D]">
-                    가상 정보
-                  </span>
+                  <div className="rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-5">
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">사용 시 주의 사항</h3>
+                    <ul className="mt-2.5 space-y-1.5 text-sm leading-[1.55] text-[#765B48] break-keep">
+                      <li>권장 사용 연령: 만 8세 이상</li>
+                      <li>절대 먹거나 입에 넣지 마세요.</li>
+                      <li>사용 전·후 흐르는 물에 손을 씻어 주세요.</li>
+                      <li>직사광선을 피해 서늘한 곳에 밀봉 보관하세요.</li>
+                    </ul>
+                  </div>
                 </div>
-                <ul className="mt-3 space-y-2 text-sm leading-[1.65] text-[#765B48] break-keep">
-                  <li>상호명: 말랑상점 (MALLANG SHOP)</li>
-                  <li>대표자: 윤하늘 (가상 정보)</li>
-                  <li>사업자등록번호: 314-86-02941 (가상 정보)</li>
-                  <li>통신판매업신고: 제2026-서울마포-0814호 (가상 정보)</li>
-                  <li>
-                    전화번호: 02-6480-9210 (가상 정보)
-                    <br />
-                    이메일: hello@mallangshop.kr (가상 정보)
-                  </li>
-                  <li>
-                    운영 시간: 평일 10:00 ~ 17:00
-                    <br />
-                    (점심 12:30 ~ 13:30 / 주말·공휴일 휴무)
-                  </li>
-                </ul>
-                <p className="mt-3 border-t border-[#765B48]/12 pt-2.5 text-xs leading-[1.6] text-[#7E624D] break-keep">
+
+                {/* Credits: AI usage, creator-made visuals, and demo notices */}
+                <div className="flex flex-1 flex-col justify-center rounded-[20px] border border-[#765B48]/14 bg-[#FFF9EB] px-5 py-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#765B48]/12 pb-2.5">
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">Credits</h3>
+                    <span className="text-[13px] font-medium text-[#7E624D]">
+                      제작 및 이미지 출처 안내
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-1 gap-4 min-[601px]:grid-cols-3 text-sm leading-[1.6] text-[#765B48]">
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#553F30]">AI 도구 활용</div>
+                      <p className="mt-1 text-sm leading-[1.6] text-[#765B48] break-keep">
+                        웹사이트 기획 보조, 프론트엔드 코드 구현 및 상품 연출 이미지 제작 과정에 AI 도구를 활용했습니다.
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#553F30]">직접 제작한 이미지 · 디자인</div>
+                      <p className="mt-1 text-sm leading-[1.6] text-[#765B48] break-keep">
+                        브랜드 콘셉트, 페이지 구성, 인터랙션 그래픽 및 상품 이미지 연출(WebP 최적화)은 제작자가 직접 기획하고 만들었습니다.
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#553F30]">예시·가상 정보 안내</div>
+                      <p className="mt-1 text-sm leading-[1.6] text-[#765B48] break-keep">
+                        본 사이트의 기본 리뷰는 예시 후기이며, KC 안전확인 번호·사업자 정보·통신판매업 신고번호·전화번호·이메일은 프로젝트 시연용 가상 정보입니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex h-full flex-col justify-between rounded-[20px] border border-[#765B48]/12 bg-[#FFF9EB] p-5 min-[1025px]:col-span-1">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">고객센터 정보</h3>
+                    <span className="rounded-[8px] border border-[#765B48]/18 bg-white/80 px-2 py-0.5 text-xs font-medium text-[#7E624D]">
+                      가상 정보
+                    </span>
+                  </div>
+                  <ul className="mt-2.5 space-y-1.5 text-sm leading-[1.6] text-[#765B48] break-keep">
+                    <li>상호명: 말랑상점 (MALLANG SHOP)</li>
+                    <li>대표자: 윤하늘 (가상 정보)</li>
+                    <li>사업자등록번호: 314-86-02941 (가상 정보)</li>
+                    <li>통신판매업신고: 제2026-서울마포-0814호 (가상 정보)</li>
+                    <li>
+                      전화번호: 02-6480-9210 (가상 정보)
+                      <br />
+                      이메일: hello@mallangshop.kr (가상 정보)
+                    </li>
+                    <li>
+                      운영 시간: 평일 10:00 ~ 17:00
+                      <br />
+                      (점심 12:30 ~ 13:30 / 주말·공휴일 휴무)
+                    </li>
+                  </ul>
+                </div>
+                <p className="mt-3 border-t border-[#765B48]/12 pt-2.5 text-[13px] leading-[1.6] text-[#7E624D] break-keep">
                   ※ 위 통신판매업 번호, 전화번호, 이메일 등은 실제 사업자 정보가 아닌 시연용 가상 정보입니다.
                 </p>
-              </div>
-            </div>
-
-            {/* Credits: AI usage, creator-made visuals, and demo notices */}
-            <div className="mt-8 rounded-[20px] border border-[#765B48]/14 bg-[#FFF9EB] p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#765B48]/12 pb-3">
-                <h3 className="font-display text-lg text-[#553F30]">Credits</h3>
-                <span className="text-xs font-medium text-[#7E624D]">
-                  제작 및 이미지 출처 안내
-                </span>
-              </div>
-              <div className="feature-cards-grid mt-4 gap-4 text-sm leading-[1.65] text-[#765B48]">
-                <div className="min-w-0">
-                  <div className="font-semibold text-[#553F30]">AI 도구 활용</div>
-                  <p className="mt-1 text-xs sm:text-sm leading-[1.65] text-[#765B48] break-keep">
-                    웹사이트 기획 보조, 프론트엔드 코드 구현 및 상품 연출 이미지 제작 과정에 AI 도구를 활용했습니다.
-                  </p>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-semibold text-[#553F30]">직접 제작한 이미지 · 디자인</div>
-                  <p className="mt-1 text-xs sm:text-sm leading-[1.65] text-[#765B48] break-keep">
-                    브랜드 콘셉트, 페이지 구성, 인터랙션 그래픽 및 상품 이미지 연출(WebP 최적화)은 제작자가 직접 기획하고 만들었습니다.
-                  </p>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-semibold text-[#553F30]">예시·가상 정보 안내</div>
-                  <p className="mt-1 text-xs sm:text-sm leading-[1.65] text-[#765B48] break-keep">
-                    본 사이트의 기본 리뷰는 예시 후기이며, KC 안전확인 번호·사업자 정보·통신판매업 신고번호·전화번호·이메일은 프로젝트 시연용 가상 정보입니다.
-                  </p>
-                </div>
               </div>
             </div>
 
@@ -5601,7 +5607,7 @@ export default function App() {
             <div className="border-b border-[#765B48]/15 px-5 sm:px-6 pt-4 pb-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <h2 className="font-display text-xl text-[#553F30] truncate">
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-[#553F30] truncate">
                     {drawerTab === 'cart'
                       ? `내 장바구니 (${totalItems})`
                       : user
@@ -5684,7 +5690,7 @@ export default function App() {
                           <Lock className="h-5 w-5" />
                         </div>
                         <div>
-                          <h3 className="font-display text-lg text-[#553F30]">
+                          <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                             비회원 결제 · 배송 조회
                           </h3>
                           <p className="mt-0.5 text-xs text-[#765B48] break-keep">
@@ -5796,7 +5802,7 @@ export default function App() {
                 ) : orders.length === 0 || !activeOrder ? (
                   <div className="py-12 text-center">
                     <Package className="mx-auto h-12 w-12 text-[#7E624D]/70" />
-                    <p className="mt-4 font-display text-xl text-[#553F30]">
+                    <p className="mt-4 text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                       아직 결제된 주문이 없어요
                     </p>
                     <p className="mt-1.5 text-sm text-[#7E624D] break-keep">
@@ -5887,7 +5893,7 @@ export default function App() {
                                 <Truck className="h-3.5 w-3.5 text-[#765B48]" />
                                 <span>실시간 배달 현황</span>
                               </div>
-                              <h3 className="mt-1 font-display text-xl text-[#553F30]">
+                              <h3 className="mt-1 text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                                 {delivery.currentStage.title}
                               </h3>
                               <p className="mt-1 text-xs leading-[1.6] text-[#765B48] break-keep">
@@ -6055,7 +6061,7 @@ export default function App() {
                           <div className="flex items-center justify-between border-b border-[#765B48]/12 pb-3">
                             <div className="flex items-center gap-2">
                               <Receipt className="h-4 w-4 text-[#765B48]" />
-                              <h3 className="font-display text-lg text-[#553F30]">
+                              <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                                 결제 내역 영수증
                               </h3>
                             </div>
@@ -6271,7 +6277,7 @@ export default function App() {
                   {cart.length === 0 ? (
                     <div className="py-6 text-center">
                       <CloudIllustration className="mx-auto w-24 h-16" />
-                      <p className="mt-4 font-display text-lg text-[#553F30]">
+                      <p className="mt-4 text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                         장바구니가 비어 있어요
                       </p>
                       <p className="mt-1 text-sm text-[#7E624D]">
@@ -6641,7 +6647,7 @@ export default function App() {
                         {checkoutMode === 'member' && (
                           <div className="rounded-[20px] border border-[#765B48]/18 bg-[#F7E6A1]/30 p-5 space-y-4">
                             <div>
-                              <h3 className="font-display text-lg text-[#553F30]">
+                              <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                                 로그인 / 회원가입 후 주문서 작성
                               </h3>
                               <p className="mt-1 text-xs leading-[1.6] text-[#765B48] break-keep">
@@ -6706,7 +6712,7 @@ export default function App() {
                     {/* Quick Order Form (Shown when logged in OR guest mode is selected) */}
                     {(user || checkoutMode === 'guest') && (
                       <form onSubmit={handlePlaceOrder} className="space-y-3">
-                        <h3 className="font-display text-lg text-[#553F30]">
+                        <h3 className="text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                           {user ? '회원 주문서 작성' : '비회원 주문서 작성'}
                         </h3>
                         <div>
@@ -6929,7 +6935,7 @@ export default function App() {
                         <button
                           type="submit"
                           disabled={orderSubmitting}
-                          className="w-full min-h-[48px] rounded-[18px] bg-[#F7E6A1] border border-[#765B48]/25 py-3 font-display text-lg text-[#553F30] hover:bg-[#765B48] hover:text-[#FFF9EB] transition-colors duration-200 cursor-pointer disabled:opacity-60"
+                          className="w-full min-h-[48px] rounded-[18px] bg-[#F7E6A1] border border-[#765B48]/25 py-3 text-base font-bold tracking-[-0.015em] text-[#553F30] hover:bg-[#765B48] hover:text-[#FFF9EB] transition-colors duration-200 cursor-pointer disabled:opacity-60"
                         >
                           {orderSubmitting
                             ? '결제 처리 중...'
@@ -7073,7 +7079,7 @@ export default function App() {
                         회원 구매 완료 시 상품 금액의 1% 자동 적립
                       </div>
                     </div>
-                    <div className="font-display text-xl text-[#553F30] tabular-nums">
+                    <div className="text-xl font-bold tracking-[-0.015em] text-[#553F30] tabular-nums">
                       {(userProfile?.points ?? 0).toLocaleString('ko-KR')}P
                     </div>
                   </div>
@@ -7288,7 +7294,7 @@ export default function App() {
                 <div className="rounded-[18px] border border-[#765B48]/16 bg-white/90 px-4 py-3.5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-[#7E624D]">현재 보유 포인트</span>
-                    <span className="font-display text-lg text-[#553F30] tabular-nums">
+                    <span className="text-lg font-bold tracking-[-0.015em] text-[#553F30] tabular-nums">
                       {(userProfile?.points ?? 0).toLocaleString('ko-KR')}P
                     </span>
                   </div>
@@ -7960,7 +7966,7 @@ export default function App() {
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3D1DC]/55 text-[#B4536F] border border-[#B4536F]/20">
                     <Heart className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 font-display text-xl text-[#553F30]">
+                  <h3 className="mt-4 text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                     아직 찜한 상품이 없어요
                   </h3>
                   <p className="mt-1.5 text-sm text-[#7E624D] break-keep">
@@ -8806,7 +8812,7 @@ export default function App() {
                       <span className="text-xs font-semibold text-[#7E624D]">
                         상세 설명
                       </span>
-                      <h3 className="mt-1 font-display text-xl sm:text-2xl text-[#553F30] break-keep">
+                      <h3 className="mt-1 text-xl sm:text-[22px] font-bold leading-[1.4] tracking-[-0.02em] text-[#553F30] break-keep">
                         {selectedProduct.detailHeadline}
                       </h3>
                       <p className="mt-3 text-sm sm:text-[15px] leading-[1.8] text-[#765B48] break-keep">
@@ -8819,7 +8825,7 @@ export default function App() {
                             key={pt}
                             className="rounded-[16px] border border-[#765B48]/12 bg-[#FFF9EB] p-4"
                           >
-                            <span className="font-display text-sm text-[#765B48]">
+                            <span className="text-xs font-bold tracking-[0.04em] text-[#765B48]">
                               POINT 0{idx + 1}
                             </span>
                             <p className="mt-1 text-xs sm:text-sm leading-[1.6] text-[#553F30] break-keep">
@@ -8868,7 +8874,7 @@ export default function App() {
 
                         <div className="space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="font-display text-lg text-[#553F30]">
+                            <h4 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                               다른 색상 왁뿌볼도 만나 보세요
                             </h4>
                             <span className="text-xs text-[#7E624D]">
@@ -8975,7 +8981,7 @@ export default function App() {
                     </div>
 
                     <div className="rounded-[22px] border border-[#765B48]/14 bg-white/85 p-5 sm:p-6">
-                      <h3 className="font-display text-lg text-[#553F30]">
+                      <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[#553F30]">
                         구매 전 꼭 확인해 주세요
                       </h3>
                       <ul className="mt-3 space-y-2.5 text-sm leading-[1.7] text-[#765B48]">
@@ -8992,7 +8998,7 @@ export default function App() {
                     {selectedProduct.category !== 'wakppu' && (
                       <div className="rounded-[22px] border border-[#765B48]/14 bg-[#FFF9EB] p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <h4 className="font-display text-base text-[#553F30]">
+                          <h4 className="text-[15px] sm:text-base font-bold tracking-[-0.015em] text-[#553F30]">
                             배송 직후 슬라임 응급처치 가이드
                           </h4>
                           <div className="inline-flex flex-wrap items-center gap-2 rounded-[12px] border border-[#765B48]/15 bg-[#F7E6A1]/35 p-1">
@@ -9188,7 +9194,7 @@ export default function App() {
                 <div className="text-[11px] font-semibold text-[#765B48]">
                   상품 후기
                 </div>
-                <h2 className="mt-0.5 font-display text-xl text-[#553F30]">
+                <h2 className="mt-0.5 text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                   {editingReviewId ? '작성한 후기 수정하기' : '말랑한 후기 작성하기'}
                 </h2>
               </div>
@@ -9210,7 +9216,7 @@ export default function App() {
                     <LogIn className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl text-[#553F30]">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#553F30]">
                       로그인 후 후기를 작성할 수 있어요
                     </h3>
                     <p className="mt-2 text-sm leading-[1.7] text-[#765B48] break-keep">

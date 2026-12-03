@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
 }
 
 :root {
@@ -30,12 +30,9 @@
     overflow-x: clip;
     background-color: var(--bg-cream);
     color: var(--cocoa);
-    font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -90,10 +87,11 @@
     max-width: 100%;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: "Jua", "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  .font-display {
+    font-family: "Jua", "Pretendard", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-weight: 400;
-    letter-spacing: -0.01em;
+    font-synthesis: none;
+    letter-spacing: 0;
   }
 }
 
@@ -131,8 +129,10 @@
 }
 
 .font-display {
-  font-family: "Jua", "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: "Jua", "Pretendard", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
 }
 
 .tabular-nums {
