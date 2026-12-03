@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-cream: #FFF9EB;
+  --accent-butter: #F7E6A1;
+  --point-peach: #F6C6AD;
+  --point-pink: #F3D1DC;
+  --cocoa: #765B48;
+  --cocoa-deep: #553F30;
+  --cocoa-muted: #7E624D;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: var(--bg-cream);
+    color: var(--cocoa);
+    font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOne", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--bg-cream);
+    color: var(--cocoa);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(118, 91, 72, 0.12);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  button:not(.inline-text-btn),
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"] {
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+
+  button.inline-text-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  img,
+  svg,
+  canvas,
+  video {
+    max-width: 100%;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Jua", "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Responsive feature cards grid: <=600px 1 col, 601px~1024px 2 cols, >1024px 3 cols */
+.feature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .feature-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .feature-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile readability: 16px default body & inputs (prevents iOS Safari auto-zoom without inflating small captions) */
+@media screen and (max-width: 767px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.font-display {
+  font-family: "Jua", "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-weight: 400;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes reviewMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.review-marquee-viewport {
+  overflow: hidden;
+}
+
+.review-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: reviewMarqueeLeft 62s linear infinite;
+}
+
+.review-marquee-viewport:hover .review-marquee-track,
+.review-marquee-viewport:focus-within .review-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .review-marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .review-marquee-track {
+    animation: none;
+  }
+}

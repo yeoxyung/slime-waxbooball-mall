@@ -1,0 +1,8 @@
+{
+  "name": "MELLOW PLAY",
+  "description": "말랑말랑한 촉감과 포근한 파스텔 감성의 슬라임 & 왁뿌볼 전문 쇼핑몰 MELLOW PLAY",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

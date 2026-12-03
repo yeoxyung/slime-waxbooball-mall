@@ -1,0 +1,630 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Helpers
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGuestLookupKey(key) {
+      return key is string && key.size() == 64 && key.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidPaymentMethod(method) {
+      return method in ['신용/체크카드', '카카오페이', '네이버페이', '토스페이'];
+    }
+
+    function isValidDeliveryStatus(status) {
+      return status in ['paid', 'crafting', 'packed', 'shipping', 'delivered'];
+    }
+
+    function isValidProductCategory(category) {
+      return category in ['slime', 'wakppu', 'set'];
+    }
+
+    // UserProfile Validation Blueprint (optional signup/points keys for legacy docs, enforced on create)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'phone',
+          'address',
+          'defaultPaymentMethod',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'phone',
+          'address',
+          'defaultPaymentMethod',
+          'points',
+          'registrationCompleted',
+          'termsAgreed',
+          'privacyAgreed',
+          'marketingAgreed',
+          'welcomeBonusClaimed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 60
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 120
+        && data.phone is string
+        && data.phone.size() <= 24
+        && data.address is string
+        && data.address.size() <= 200
+        && isValidPaymentMethod(data.defaultPaymentMethod)
+        && (!('points' in data) || (data.points is int && data.points >= 0 && data.points <= 10000000))
+        && (!('registrationCompleted' in data) || data.registrationCompleted is bool)
+        && (!('termsAgreed' in data) || data.termsAgreed is bool)
+        && (!('privacyAgreed' in data) || data.privacyAgreed is bool)
+        && (!('marketingAgreed' in data) || data.marketingAgreed is bool)
+        && (!('welcomeBonusClaimed' in data) || data.welcomeBonusClaimed is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Order Validation Blueprint (earnedPoints optional for legacy docs, enforced 1% on create)
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNo',
+          'userId',
+          'trackingNo',
+          'customerName',
+          'customerPhone',
+          'customerAddress',
+          'paymentMethod',
+          'deliveryStatus',
+          'boostSeconds',
+          'items',
+          'subtotal',
+          'shippingFee',
+          'total',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNo',
+          'userId',
+          'trackingNo',
+          'customerName',
+          'customerPhone',
+          'customerAddress',
+          'paymentMethod',
+          'deliveryStatus',
+          'boostSeconds',
+          'items',
+          'subtotal',
+          'shippingFee',
+          'total',
+          'usedPoints',
+          'earnedPoints',
+          'deliveryMemo',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.orderNo is string
+        && data.orderNo.size() >= 5
+        && data.orderNo.size() <= 32
+        && data.orderNo.matches('^MP-[0-9]{4}-[0-9]{4}$')
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.trackingNo is string
+        && data.trackingNo.size() >= 5
+        && data.trackingNo.size() <= 32
+        && data.trackingNo.matches('^[0-9\\-]+$')
+        && data.customerName is string
+        && data.customerName.size() >= 1
+        && data.customerName.size() <= 60
+        && data.customerPhone is string
+        && data.customerPhone.size() >= 4
+        && data.customerPhone.size() <= 24
+        && data.customerAddress is string
+        && data.customerAddress.size() >= 3
+        && data.customerAddress.size() <= 200
+        && isValidPaymentMethod(data.paymentMethod)
+        && isValidDeliveryStatus(data.deliveryStatus)
+        && data.boostSeconds is number
+        && data.boostSeconds >= 0
+        && data.boostSeconds <= 120
+        && data.items is list
+        && data.items.size() >= 1
+        && data.items.size() <= 20
+        && data.items[0] is map
+        && data.items[0].keys().hasAll(['productId', 'name', 'image', 'unitPrice', 'quantity'])
+        && data.items[0].productId is string
+        && data.items[0].productId.size() >= 1
+        && data.items[0].productId.size() <= 64
+        && data.items[0].name is string
+        && data.items[0].name.size() >= 1
+        && data.items[0].name.size() <= 80
+        && data.items[0].image is string
+        && data.items[0].image.size() >= 1
+        && data.items[0].image.size() <= 300
+        && data.items[0].unitPrice is number
+        && data.items[0].unitPrice >= 0
+        && data.items[0].quantity is int
+        && data.items[0].quantity >= 1
+        && data.items[0].quantity <= 99
+        && data.subtotal is number
+        && data.subtotal >= 0
+        && data.shippingFee is number
+        && data.shippingFee >= 0
+        && data.total is number
+        && data.total >= 0
+        && (!('usedPoints' in data) || (data.usedPoints is int && data.usedPoints >= 0 && data.usedPoints <= 10000000))
+        && (!('earnedPoints' in data) || (data.earnedPoints is int && data.earnedPoints >= 0 && data.earnedPoints <= 100000))
+        && (!('deliveryMemo' in data) || (data.deliveryMemo is string && data.deliveryMemo.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Guest Order Vault Validation Blueprint (Keyed by 64-char SHA-256 of phone + 4-digit PIN)
+    function isValidGuestOrderVault(data, lookupKey) {
+      return data.keys().hasAll([
+          'lookupKey',
+          'orders',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'lookupKey',
+          'orders',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidGuestLookupKey(data.lookupKey)
+        && data.lookupKey == lookupKey
+        && data.orders is list
+        && data.orders.size() >= 1
+        && data.orders.size() <= 20
+        && data.orders[0] is map
+        && data.orders[0].keys().hasAll([
+          'id',
+          'orderNo',
+          'trackingNo',
+          'createdAt',
+          'boostSeconds',
+          'deliveryStatus',
+          'customerName',
+          'customerPhone',
+          'customerAddress',
+          'paymentMethod',
+          'items',
+          'subtotal',
+          'shippingFee',
+          'total'
+        ])
+        && data.orders[0].keys().hasOnly([
+          'id',
+          'orderNo',
+          'trackingNo',
+          'createdAt',
+          'boostSeconds',
+          'deliveryStatus',
+          'customerName',
+          'customerPhone',
+          'customerAddress',
+          'paymentMethod',
+          'items',
+          'subtotal',
+          'shippingFee',
+          'total',
+          'deliveryMemo'
+        ])
+        && isValidId(data.orders[0].id)
+        && data.orders[0].orderNo is string
+        && data.orders[0].orderNo.size() >= 5
+        && data.orders[0].orderNo.size() <= 32
+        && data.orders[0].orderNo.matches('^MP-[0-9]{4}-[0-9]{4}$')
+        && data.orders[0].trackingNo is string
+        && data.orders[0].trackingNo.size() >= 5
+        && data.orders[0].trackingNo.size() <= 32
+        && data.orders[0].trackingNo.matches('^[0-9\\-]+$')
+        && data.orders[0].createdAt is number
+        && data.orders[0].boostSeconds is number
+        && data.orders[0].boostSeconds >= 0
+        && data.orders[0].boostSeconds <= 120
+        && isValidDeliveryStatus(data.orders[0].deliveryStatus)
+        && data.orders[0].customerName is string
+        && data.orders[0].customerName.size() >= 1
+        && data.orders[0].customerName.size() <= 60
+        && data.orders[0].customerPhone is string
+        && data.orders[0].customerPhone.size() >= 4
+        && data.orders[0].customerPhone.size() <= 24
+        && data.orders[0].customerAddress is string
+        && data.orders[0].customerAddress.size() >= 3
+        && data.orders[0].customerAddress.size() <= 200
+        && isValidPaymentMethod(data.orders[0].paymentMethod)
+        && data.orders[0].items is list
+        && data.orders[0].items.size() >= 1
+        && data.orders[0].items.size() <= 20
+        && data.orders[0].items[0] is map
+        && data.orders[0].items[0].keys().hasAll(['productId', 'name', 'image', 'unitPrice', 'quantity'])
+        && data.orders[0].items[0].productId is string
+        && data.orders[0].items[0].productId.size() >= 1
+        && data.orders[0].items[0].productId.size() <= 64
+        && data.orders[0].items[0].name is string
+        && data.orders[0].items[0].name.size() >= 1
+        && data.orders[0].items[0].name.size() <= 80
+        && data.orders[0].items[0].image is string
+        && data.orders[0].items[0].image.size() >= 1
+        && data.orders[0].items[0].image.size() <= 300
+        && data.orders[0].items[0].unitPrice is number
+        && data.orders[0].items[0].unitPrice >= 0
+        && data.orders[0].items[0].quantity is int
+        && data.orders[0].items[0].quantity >= 1
+        && data.orders[0].items[0].quantity <= 99
+        && data.orders[0].subtotal is number
+        && data.orders[0].subtotal >= 0
+        && data.orders[0].shippingFee is number
+        && data.orders[0].shippingFee >= 0
+        && data.orders[0].total is number
+        && data.orders[0].total >= 0
+        && (!('deliveryMemo' in data.orders[0]) || (data.orders[0].deliveryMemo is string && data.orders[0].deliveryMemo.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Review Validation Blueprint (No PII, strict schema and size guards)
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'userId',
+          'author',
+          'role',
+          'productId',
+          'product',
+          'category',
+          'ratingStars',
+          'quote',
+          'isPublic',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'author',
+          'role',
+          'productId',
+          'product',
+          'category',
+          'ratingStars',
+          'quote',
+          'isPublic',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.author is string
+        && data.author.size() >= 1
+        && data.author.size() <= 40
+        && data.role is string
+        && data.role.size() >= 1
+        && data.role.size() <= 40
+        && data.productId is string
+        && data.productId.size() >= 1
+        && data.productId.size() <= 64
+        && data.productId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.product is string
+        && data.product.size() >= 1
+        && data.product.size() <= 60
+        && isValidProductCategory(data.category)
+        && data.ratingStars is int
+        && data.ratingStars >= 1
+        && data.ratingStars <= 5
+        && data.quote is string
+        && data.quote.size() >= 5
+        && data.quote.size() <= 400
+        && data.isPublic is bool
+        && data.isPublic == true
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Wishlist Validation Blueprint (Bounded array of favorite product IDs)
+    function isValidWishlist(data, userId) {
+      return data.keys().hasAll(['userId', 'productIds', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'productIds', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.productIds is list
+        && data.productIds.size() <= 30
+        && (
+          data.productIds.size() == 0
+          || (
+            data.productIds[0] is string
+            && data.productIds[0].size() >= 1
+            && data.productIds[0].size() <= 64
+            && data.productIds[0].matches('^[a-zA-Z0-9_\\-]+$')
+          )
+        )
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private User Profile (PII strictly owner-only, never listable)
+    match /userProfiles/{userId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId;
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && 'points' in incoming()
+        && incoming().points == 0
+        && 'registrationCompleted' in incoming()
+        && incoming().registrationCompleted == false
+        && 'termsAgreed' in incoming()
+        && incoming().termsAgreed == false
+        && 'privacyAgreed' in incoming()
+        && incoming().privacyAgreed == false
+        && 'marketingAgreed' in incoming()
+        && incoming().marketingAgreed == false
+        && 'welcomeBonusClaimed' in incoming()
+        && incoming().welcomeBonusClaimed == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Edit saved shipping details without altering points or signup flags
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'phone',
+              'address',
+              'defaultPaymentMethod',
+              'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Checkout completion — update shipping details, deduct redeemed points, and add 1% earned points
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'phone',
+              'address',
+              'defaultPaymentMethod',
+              'points',
+              'updatedAt'
+            ])
+            && 'points' in incoming()
+            && incoming().points is int
+            && (
+              (!('points' in existing()) && incoming().points >= 0 && incoming().points <= 100000)
+              || ('points' in existing()
+                && incoming().points >= 0
+                && incoming().points <= existing().points + 100000)
+            )
+          )
+          ||
+          // Action 3: One-time first-signup onboarding & exact +1,000P welcome bonus
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'phone',
+              'address',
+              'defaultPaymentMethod',
+              'points',
+              'registrationCompleted',
+              'termsAgreed',
+              'privacyAgreed',
+              'marketingAgreed',
+              'welcomeBonusClaimed',
+              'updatedAt'
+            ])
+            && (!('welcomeBonusClaimed' in existing()) || existing().welcomeBonusClaimed == false)
+            && incoming().registrationCompleted == true
+            && incoming().termsAgreed == true
+            && incoming().privacyAgreed == true
+            && incoming().marketingAgreed is bool
+            && incoming().welcomeBonusClaimed == true
+            && 'points' in incoming()
+            && incoming().points is int
+            && (
+              (!('points' in existing()) && incoming().points == 1000)
+              || ('points' in existing() && incoming().points == existing().points + 1000)
+            )
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // Customer Orders & Delivery Tracking (Strictly owner-only)
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser()
+        && isValidId(orderId)
+        && existing().userId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && 'earnedPoints' in incoming()
+        && incoming().earnedPoints == int(incoming().subtotal / 100)
+        && (!('usedPoints' in incoming()) || incoming().usedPoints <= incoming().subtotal + incoming().shippingFee)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && existing().userId == request.auth.uid
+        && existing().deliveryStatus != 'delivered'
+        && incoming().boostSeconds >= existing().boostSeconds
+        && incoming().userId == existing().userId
+        && incoming().orderNo == existing().orderNo
+        && incoming().trackingNo == existing().trackingNo
+        && incoming().customerName == existing().customerName
+        && incoming().customerPhone == existing().customerPhone
+        && incoming().customerAddress == existing().customerAddress
+        && incoming().paymentMethod == existing().paymentMethod
+        && incoming().items == existing().items
+        && incoming().subtotal == existing().subtotal
+        && incoming().shippingFee == existing().shippingFee
+        && incoming().total == existing().total
+        && (
+          (!('usedPoints' in existing()) && !('usedPoints' in incoming()))
+          || ('usedPoints' in existing() && 'usedPoints' in incoming() && incoming().usedPoints == existing().usedPoints)
+        )
+        && (
+          (!('earnedPoints' in existing()) && !('earnedPoints' in incoming()))
+          || ('earnedPoints' in existing() && 'earnedPoints' in incoming() && incoming().earnedPoints == existing().earnedPoints)
+        )
+        && (
+          (!('deliveryMemo' in existing()) && !('deliveryMemo' in incoming()))
+          || ('deliveryMemo' in existing() && 'deliveryMemo' in incoming() && incoming().deliveryMemo == existing().deliveryMemo)
+        )
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'boostSeconds',
+          'deliveryStatus',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Guest Orders Vault (Keyed by 64-char SHA-256 of guest phone + 4-digit PIN; never listable)
+    match /guestOrders/{lookupKey} {
+      allow get: if isValidGuestLookupKey(lookupKey);
+
+      allow list: if false;
+
+      allow create: if isValidGuestLookupKey(lookupKey)
+        && isValidGuestOrderVault(incoming(), lookupKey)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidGuestLookupKey(lookupKey)
+        && isValidGuestOrderVault(incoming(), lookupKey)
+        && incoming().lookupKey == existing().lookupKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().orders.size() >= existing().orders.size()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'orders',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Customer Product Reviews (Publicly readable non-PII, verified owner writes/updates/deletes)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId)
+        && existing().isPublic == true;
+
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && existing().userId == request.auth.uid
+        && incoming().userId == existing().userId
+        && incoming().productId == existing().productId
+        && incoming().product == existing().product
+        && incoming().category == existing().category
+        && incoming().isPublic == existing().isPublic
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'author',
+          'role',
+          'ratingStars',
+          'quote',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(reviewId)
+        && existing().userId == request.auth.uid;
+    }
+
+    // Private User Wishlist (Owner-only saved favorite product IDs, never listable)
+    match /wishlists/{userId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId;
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidWishlist(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidWishlist(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'productIds',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+  }
+}

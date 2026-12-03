@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopper profile and saved default shipping preferences (private to owner).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Recipient or display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "User email address from Google Auth."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Saved contact phone number."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Saved default shipping address."
+        },
+        "defaultPaymentMethod": {
+          "type": "string",
+          "enum": ["신용/체크카드", "카카오페이", "네이버페이", "토스페이"],
+          "description": "Preferred checkout payment method."
+        },
+        "points": {
+          "type": "number",
+          "description": "Accumulated member reward points (welcome bonus + 1% of product subtotal)."
+        },
+        "registrationCompleted": {
+          "type": "boolean",
+          "description": "Whether the member completed first-time signup onboarding and terms agreement."
+        },
+        "termsAgreed": {
+          "type": "boolean",
+          "description": "Required terms of service agreement flag."
+        },
+        "privacyAgreed": {
+          "type": "boolean",
+          "description": "Required privacy policy collection/usage agreement flag."
+        },
+        "marketingAgreed": {
+          "type": "boolean",
+          "description": "Optional promotional notification agreement flag."
+        },
+        "welcomeBonusClaimed": {
+          "type": "boolean",
+          "description": "One-time flag preventing duplicate 1,000P welcome bonus claims."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "address",
+        "defaultPaymentMethod",
+        "points",
+        "registrationCompleted",
+        "termsAgreed",
+        "privacyAgreed",
+        "marketingAgreed",
+        "welcomeBonusClaimed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Shopper purchase record with payment details and live delivery tracking state.",
+      "type": "object",
+      "properties": {
+        "orderNo": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^MP-[0-9]{4}-[0-9]{4}$",
+          "description": "Human-readable order code."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "trackingNo": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[0-9\\-]+$",
+          "description": "Courier tracking number."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Recipient name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "description": "Recipient phone number."
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Shipping address."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["신용/체크카드", "카카오페이", "네이버페이", "토스페이"],
+          "description": "Selected payment method."
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["paid", "crafting", "packed", "shipping", "delivered"],
+          "description": "Current delivery stage key."
+        },
+        "boostSeconds": {
+          "type": "number",
+          "description": "Elapsed offset in seconds for manual delivery stage preview."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items snapshot (1 to 20 items)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Sum of item prices in KRW."
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping fee in KRW (0 or 3000)."
+        },
+        "total": {
+          "type": "number",
+          "description": "Total paid amount in KRW."
+        },
+        "usedPoints": {
+          "type": "number",
+          "description": "Member reward points redeemed for discount on this order."
+        },
+        "earnedPoints": {
+          "type": "number",
+          "description": "Member reward points earned on this order (1% of product subtotal)."
+        },
+        "deliveryMemo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional shipping request note left by the shopper."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of order creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last order update."
+        }
+      },
+      "required": [
+        "orderNo",
+        "userId",
+        "trackingNo",
+        "customerName",
+        "customerPhone",
+        "customerAddress",
+        "paymentMethod",
+        "deliveryStatus",
+        "boostSeconds",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "earnedPoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer product review created by an authenticated shopper (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Author Firebase Auth UID."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public display nickname of the reviewer."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short reviewer context tag (e.g., 힐링용, 선물 구매)."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reviewed product identifier."
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Reviewed product display name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["slime", "wakppu", "set"],
+          "description": "Product category key."
+        },
+        "ratingStars": {
+          "type": "number",
+          "description": "Integer star rating from 1 to 5."
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "Review body text."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag (must be true)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of review creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last review update."
+        }
+      },
+      "required": [
+        "userId",
+        "author",
+        "role",
+        "productId",
+        "product",
+        "category",
+        "ratingStars",
+        "quote",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Private shopper saved wishlist of favorite product IDs keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "productIds": {
+          "type": "array",
+          "description": "Bounded list of saved product IDs (0 to 30 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of wishlist creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last wishlist update."
+        }
+      },
+      "required": ["userId", "productIds", "createdAt", "updatedAt"]
+    },
+    "GuestOrderVault": {
+      "title": "GuestOrderVault",
+      "description": "Guest order history vault keyed by 64-char SHA-256 hash of guest phone number and personal 4-digit PIN.",
+      "type": "object",
+      "properties": {
+        "lookupKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest derived from normalized phone number and 4-digit PIN."
+        },
+        "orders": {
+          "type": "array",
+          "description": "Bounded list of guest order records (1 to 20 orders)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the guest vault was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the guest vault was last updated."
+        }
+      },
+      "required": ["lookupKey", "orders", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private shopper profile and saved default shipping details keyed by UID."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase receipts and delivery progress records owned by userId."
+    },
+    "/guestOrders/{lookupKey}": {
+      "schema": { "$ref": "#/entities/GuestOrderVault" },
+      "description": "Guest purchase receipts and delivery progress records keyed by SHA-256(phone + 4-digit PIN)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public customer product reviews written by verified authenticated users."
+    },
+    "/wishlists/{userId}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "Private shopper wishlist document containing saved favorite product IDs."
+    }
+  }
+}
